@@ -92,9 +92,9 @@ function renderGrid() {
       ? '<img src="' + img.mockupUrl + '" alt="mockup" />'
       : '<img src="' + img.url + '" alt="' + img.name + '" />';
     const inspirationPanel = img.inspiration.length > 0 ? '<div class="inspiration-panel"><p>Inspirations:</p><div class="inspiration-thumbs">' +
-      img.inspiration.map((ins, i) => '<img src="' + ins + '" data-id="' + img.id + '" data-idx="' + i + '" class="' + (img.selectedInspiration === i ? 'selected' : '') + '" onclick="selectInspiration('' + img.id + '',' + i + ')" onerror="this.style.display='none'" />').join('') +
+      img.inspiration.map((ins, i) => '<img src="' + ins + '" data-id="' + img.id + '" data-idx="' + i + '" class="' + (img.selectedInspiration === i ? 'selected' : '') + '" onclick="selectInspiration(\'' + img.id + '\',' + i + ')" onerror="this.style.display=\'none\'" />').join('') +
       '</div></div>' : '';
-    card.innerHTML = mockupImg + overlay + '<div class="card-info"><div class="card-name" title="' + img.name + '">' + img.name + '</div><span class="card-status status-' + img.status + '">' + statusLabel(img.status) + '</span></div>' + inspirationPanel + '<div class="card-actions"><button class="btn-inspire" onclick="findInspiration('' + img.id + '')">Find Style</button><button class="btn-generate" onclick="generateMockup('' + img.id + '')">Generate</button></div>';
+    card.innerHTML = mockupImg + overlay + '<div class="card-info"><div class="card-name" title="' + img.name + '">' + img.name + '</div><span class="card-status status-' + img.status + '">' + statusLabel(img.status) + '</span></div>' + inspirationPanel + '<div class="card-actions"><button class="btn-inspire" onclick="findInspiration(\'' + img.id + '\')">Find Style</button><button class="btn-generate" onclick="generateMockup(\'' + img.id + '\')">Generate</button></div>';
     grid.appendChild(card);
   });
   document.getElementById('gridSection').style.display = STATE.images.length > 0 ? '' : 'none';
@@ -278,4 +278,15 @@ function showToast(msg) {
   t.classList.remove('hidden');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.add('hidden'), 3500);
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    STATE, loadSettings, saveSettings, toggleSettings,
+    handleDrop, handleFileInput, addImages, clearAll,
+    renderGrid, statusLabel, updateStats, updateExportCount,
+    selectInspiration, findInspiration, findInspirationAll,
+    generateMockup, generateMockupAll, pollPrediction,
+    exportAll, resizeImage, fileToBase64, delay, showToast,
+  };
 }
